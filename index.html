@@ -985,7 +985,7 @@
         <p>
           To <dfn>process the `note_taking` member</dfn>, given [=ordered map=]
           |json:ordered map|, [=ordered map=] |manifest:ordered map|, [=URL=]
-          |manifest_URL:URL|, run the following during the <a data-cite=
+          |manifest URL:URL|, run the following during the <a data-cite=
           "appmanifest#dfn-processing-extension-point-of-web-manifest">extension
           point</a> in [=processing a manifest=]:
         </p>
@@ -998,7 +998,8 @@
           <li>Set |manifest|["note_taking"] to a new [=ordered map=].
           </li>
           <li>[=process the `new_note_url` member=] passing
-          |json|["note_taking"], |manifest|["note_taking"], and |manifest URL|.
+          |json|["note_taking"], |manifest|["note_taking"], |manifest URL|,
+          and |manifest|["scope"].
           </li>
         </ol>
       </section>
@@ -1009,8 +1010,8 @@
         <p>
           To <dfn>process the `new_note_url` member</dfn>, given [=ordered
           map=] |json_note_taking:ordered map|, [=ordered map=]
-          |manifest_note_taking:ordered map|, [=URL=] |manifest_URL:URL|, run
-          the following:
+          |manifest_note_taking:ordered map|, [=URL=] |manifest URL:URL|, and
+          [=URL=] |scope:URL|, run the following:
         </p>
         <ol class="algorithm">
           <li>If |json_note_taking|["new_note_url"] does not [=map/exist=],
@@ -1025,10 +1026,9 @@
           </li>
           <li>If |new_note_url| is failure, return.
           </li>
-          <li>If |new_note_url| is not [=manifest/within scope=] of |manifest
-          URL|, return.
+          <li>If |new_note_url| is not [=URL/within scope=] of |scope|, return.
           </li>
-          <li>Set manifest_note_taking["new_note_url"] to |new_note_url|.
+          <li>Set |manifest_note_taking|["new_note_url"] to |new_note_url|.
           </li>
         </ol>
       </section>
