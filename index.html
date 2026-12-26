@@ -754,6 +754,8 @@
         <ol>
           <li>Set |manifest|["tab_strip"] to a new [=ordered map=].
           </li>
+          <li>Set |manifest|["tab_strip"]["new_tab_button"] to a new [=ordered map=].
+          </li>
           <li>If |json|["tab_strip"] does not exist or |json|["tab_strip"] is
           not an [=ordered map=]:
             <ol>
@@ -768,8 +770,8 @@
           |manifest|["tab_strip"], and |manifest URL|.
           </li>
           <li>[=Process the `new_tab_button` member=] passing
-          |json|["tab_strip"], |manifest|["tab_strip"], |manifest URL|, and
-          |manifest|["start_url"].
+          |json|["tab_strip"], |manifest|["tab_strip"], |manifest URL|,
+          |manifest|["start_url"], and |manifest|["scope"].
           </li>
         </ol>
         <section>
@@ -803,8 +805,8 @@
           <p>
             To <dfn>process the `new_tab_button` member</dfn>, given [=ordered
             map=] |json tab strip:ordered map|, [=ordered map=] |manifest tab
-            strip:ordered map|, [=URL=] |manifest URL:URL|, and [=URL=] |start
-            URL:URL|, run the following:
+            strip:ordered map|, [=URL=] |manifest URL:URL|, [=URL=] |start
+            URL:URL|, and [=URL=] |scope:URL|, run the following:
           </p>
           <ol>
             <li>Set |manifest tab strip|["new_tab_button"]["url"] to |start
@@ -813,13 +815,16 @@
             <li>If |json tab strip|["new_tab_button"] does not exist or |json
             tab strip|["new_tab_button"] is not an [=ordered map=], return.
             </li>
+            <li>If |json tab strip|["new_tab_button"]["url"] does not exist or
+            is not a [=string=], return.
+            </li>
             <li>Let |url:URL| be the result of [=URL Parser|parsing=] |json tab
             strip|["new_tab_button"]["url"] with |manifest URL| as the base
             URL.
             </li>
             <li>If |url| is failure, return.
             </li>
-            <li>If |url| is not [=URL/within scope=] of |manifest URL|, return.
+            <li>If |url| is not [=URL/within scope=] of |scope|, return.
             </li>
             <li>Set |manifest tab strip|["new_tab_button"]["url"] to |url|.
             </li>
