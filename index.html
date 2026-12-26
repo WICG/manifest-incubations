@@ -1525,11 +1525,11 @@
             </ul>
           </li>
           <li>Let |url:URL| be the result of [=URL Parser|parsing=]
-          |item|["action"] with |manifest_url URL| as the base URL.
+          |item|["action"] with |manifest URL| as the base URL.
           </li>
           <li>If |url| is failure, return failure.
           </li>
-          <li>If |url| is not [=manifest/within scope=] of |scope|, return
+          <li>If |url| is not [=URL/within scope=] of |scope|, return
           failure.
           </li>
           <li>Let |launch_type:string| be a new [=string=] initialized to
